@@ -1,0 +1,25 @@
+{
+  "netop": {
+    "enabled": true
+  },
+  "sword": {
+    "enabled": false
+  },
+  "aim": {
+    "enabled": true,
+    "ignoreInvisible": false,
+    "ignoreTeammates": true,
+    "visibilityCheck": true,
+    "targetLock": false,
+    "lockLossSeconds": 1.5,
+    "requireAttackKey": true,
+    "onlyMelee": true,
+    "adjustPitch": true,
+    "range": 3.5,
+    "fov": 25.0,
+    "strength": 0.12,
+    "maxStep": 1.5
+  },
+  "allowedServers": [],
+  "selectedTab": 0
+}
