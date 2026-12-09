@@ -1,1 +1,44 @@
 
+name: Build Minecraft Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+
+      - name: Find and Build Mod
+        run: |
+          PROJECT_DIR=$(find . -name build.gradle -not -path '*/.gradle/*' -print -quit)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "build.gradle bulunamadı!"
+            exit 1
+          fi
+          cd "$(dirname "$PROJECT_DIR")"
+          echo "Proje bulundu: $(pwd)"
+          gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minecraft-Mod-JAR
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
+
